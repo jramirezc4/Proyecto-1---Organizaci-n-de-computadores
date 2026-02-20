@@ -1,0 +1,33 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Or8Way.hdl
+/**
+ * 8-way Or gate: 
+ * out = in[0] Or in[1] Or ... Or in[7]
+ */
+CHIP Or8Way {
+    IN a[16];
+    OUT p;
+
+    
+
+    PARTS:
+	Xor(a=in[0], b=in[1], out=a);
+    Xor(a=in[2], b=in[3], out=b);
+    Xor(a=in[4], b=in[5], out=c);
+    Xor(a=in[6], b=in[7], out=d);
+    Xor(a=in[8], b=in[9], out=e);
+    Xor(a=in[10], b=in[11], out=f);
+    Xor(a=in[12], b=in[13], out=g);
+    Xor(a=in[14], b=in[15], out=h);
+    
+
+    Xor(a=a, b=b, out=i);
+    Xor(a=c, b=d, out=j);
+    Xor(a=e, b= f, out=k);
+    Xor(a=g, b=h, out=l);
+    Xor(a= i, b= j, out=m);
+    Xor(a= k, b= l, out=n);
+    Xor(a= m, b= n, out=p);
+}  
